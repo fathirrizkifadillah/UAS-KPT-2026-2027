@@ -20,10 +20,7 @@ Deskripsi:
 import sys
 import os
 
-# PENTING untuk Benchmarking HPC:
-# Batasi thread internal BLAS/LAPACK (OpenBLAS/MKL) ke 1 thread per proses MPI
-# agar tidak terjadi CPU thread oversubscription / contention, sehingga
-# Speedup dan Efisiensi paralel antar-proses MPI terukur secara murni dan valid.
+
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
